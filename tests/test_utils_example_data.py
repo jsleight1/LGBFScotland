@@ -1,4 +1,3 @@
-import pytest
 from lgbfscotland.utils_example_data import example_lgbf_metadata, example_lgbf_data
 import pandas as pd
 

@@ -255,7 +255,6 @@ class indicator:
 
     @staticmethod
     def _update_fig(fig, is_dark: bool = False):
-        template = "plotly_dark" if is_dark else "plotly_white"
         text_color = "#f8f9fa" if is_dark else "#212529"
         hover_bg = "#343a40" if is_dark else "#ffffff"
         fig = fig.update_xaxes(
