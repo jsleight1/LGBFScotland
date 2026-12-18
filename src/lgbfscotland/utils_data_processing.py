@@ -32,10 +32,11 @@ def process_lgbf_data(
         URL for lgbf data in spatial hub
     """
     metadata_cols = _required_lgbf_metadata_cols()
-    metadata = _read_bytes_csv(metadata_url, encoding="ISO-8859-1").rename(
-        columns=metadata_cols
-    )[metadata_cols.values()]
+    metadata = _read_bytes_csv(metadata_url).rename(columns=metadata_cols)[
+        metadata_cols.values()
+    ]
     data = _read_bytes_csv(data_url)
+    data = data.rename(columns={"Code": "Indicators_Information_Code"})
     output = data.merge(metadata, on="Indicators_Information_Code", how="inner")
     return output
 
@@ -81,18 +82,20 @@ def save_lgbf_data(settings: LazySettings = settings, **kwargs) -> bool:
 
 def _save_local_lgbf_data(
     settings: LazySettings = settings,
-    data: pd.DataFrame = process_lgbf_data(),
+    data: pd.DataFrame = None,
     **kwargs,
 ) -> bool:
+    data = process_lgbf_data() if data is None else data
     data.to_parquet(path=settings.processed_data_file, engine="pyarrow")
     return os.path.exists(settings.processed_data_file)
 
 
 def _save_azure_lgbf_data(
     settings: LazySettings = settings,
-    data: pd.DataFrame = process_lgbf_data(),
+    data: pd.DataFrame = None,
     **kwargs,
 ) -> bool:
+    data = process_lgbf_data() if data is None else data
     parquet_buffer = io.BytesIO()
     data.to_parquet(parquet_buffer, engine="pyarrow")
     parquet_buffer.seek(0)

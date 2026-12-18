@@ -26,7 +26,7 @@ def test_process_lgbf_data(snapshot, mocker):
     assert isinstance(output, pd.DataFrame)
     assert output.shape == (8, 18)
     assert mock.call_args_list == [
-        mocker.call("metadata", encoding="ISO-8859-1"),
+        mocker.call("metadata"),
         mocker.call("data"),
     ]
     snapshot.assert_match(str(output), "process_lgbf_data.txt")

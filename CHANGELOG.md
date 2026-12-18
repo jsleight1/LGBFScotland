@@ -1,5 +1,9 @@
 # Change log
 
+## 1.0.5
+
+* Fixes to indicator code column in data and metadata csv LGBF data download.
+
 ## 1.0.4
 
 * Combine `dockerised.yml`, `document.yml` and `tag.yml` into `deploy.yml` github workflow.
@@ -7,7 +11,7 @@
 
 ## 1.0.3
 
-* Fixes to metadata csv and azure blob processing for LGBF data download
+* Fixes to metadata csv and azure blob processing for LGBF data download.
 
 ## 1.0.2
 
