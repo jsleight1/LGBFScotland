@@ -2,7 +2,7 @@
 
 ## 1.0.5
 
-* Fixes to indicator code column in data and metadata csv LGBF data download.
+* Fixes to various columns in data and metadata csv LGBF download following Autumn 2026 release.
 
 ## 1.0.4
 

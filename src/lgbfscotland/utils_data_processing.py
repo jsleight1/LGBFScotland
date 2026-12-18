@@ -35,8 +35,8 @@ def process_lgbf_data(
     metadata = _read_bytes_csv(metadata_url).rename(columns=metadata_cols)[
         metadata_cols.values()
     ]
-    data = _read_bytes_csv(data_url)
-    data = data.rename(columns={"Code": "Indicators_Information_Code"})
+    data_cols = _required_lgbf_data_cols()
+    data = _read_bytes_csv(data_url).rename(columns=data_cols)[data_cols.values()]
     output = data.merge(metadata, on="Indicators_Information_Code", how="inner")
     return output
 
@@ -56,6 +56,23 @@ def _required_lgbf_metadata_cols() -> Dict[str, str]:
         "Denominator_Title": "Indicators_Information_Denominator_Title",
         "Unit": "Indicators_Information_Unit",
         "Category": "Indicators_Information_Category",
+    }
+
+
+def _required_lgbf_data_cols() -> Dict[str, str]:
+    return {
+        "Code": "Indicators_Information_Code",
+        "LocalAuthority": "LA_Information_LocalAuthority",
+        "Year": "LA_Data_LGBF_Year",
+        "LA_IndicatorReal": "LA_Data_LA_IndicatorReal",
+        "LA_Numerator_real": "LA_Data_LA_Numerator_real",
+        "LA_Den_Real": "LA_Data_LA_Den_Real",
+        "Scotland_Indicator_Real": "Scotland_Data_Scotland_Indicator_Real",
+        "Scotland_Num_Real": "Scotland_Data_Scotland_Num_Real",
+        "Scotland_Den_Real": "Scotland_Data_Scotland_Den_Real",
+        "FG_Avg_Indicator_Real": "FG_Data_FG_Avg_Indicator_Real",
+        "FG_Avg_Num_Real": "FG_Data_FG_Avg_Num_Real",
+        "FG_Avg_Den_Real": "FG_Data_FG_Avg_Den_Real",
     }
 
 

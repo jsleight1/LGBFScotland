@@ -26,7 +26,7 @@ def lgbfscotland(**kwargs):
     """
     logger.info(f"Running lgbfscotland in {settings.type} mode")
     lgbf_data = load_lgbf_data(settings)
-    indicator_areas = create_indicator_areas(lgbf_data)
+    indicator_areas = create_indicator_areas(x=lgbf_data)
     app_ui = ui.page_navbar(
         mod_introduction_ui("introduction", data=lgbf_data),
         mod_indicator_areas_ui("indicator_areas", data=indicator_areas),
