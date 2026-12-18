@@ -328,7 +328,7 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Running lgbfscotland in </span><span class="si">{</span><span class="n">settings</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2"> mode&quot;</span><span class="p">)</span>
     <span class="n">lgbf_data</span> <span class="o">=</span> <span class="n">load_lgbf_data</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span>
-    <span class="n">indicator_areas</span> <span class="o">=</span> <span class="n">create_indicator_areas</span><span class="p">(</span><span class="n">lgbf_data</span><span class="p">)</span>
+    <span class="n">indicator_areas</span> <span class="o">=</span> <span class="n">create_indicator_areas</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">lgbf_data</span><span class="p">)</span>
     <span class="n">app_ui</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">page_navbar</span><span class="p">(</span>
         <span class="n">mod_introduction_ui</span><span class="p">(</span><span class="s2">&quot;introduction&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">lgbf_data</span><span class="p">),</span>
         <span class="n">mod_indicator_areas_ui</span><span class="p">(</span><span class="s2">&quot;indicator_areas&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">indicator_areas</span><span class="p">),</span>
