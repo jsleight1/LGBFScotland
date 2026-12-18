@@ -1,4 +1,3 @@
-import pytest
 from lgbfscotland.utils_general import clean_id, wrap_text
 
 

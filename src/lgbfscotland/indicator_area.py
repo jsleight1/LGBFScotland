@@ -4,7 +4,6 @@ from lgbfscotland.indicator import indicator
 from lgbfscotland.utils_example_data import example_lgbf_metadata, example_lgbf_data
 from lgbfscotland.utils_general import clean_id
 from shiny import ui, module, req, render
-from faicons import icon_svg as icon
 from loguru import logger
 from htmltools import tags
 

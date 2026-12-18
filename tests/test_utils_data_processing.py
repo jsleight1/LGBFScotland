@@ -1,4 +1,3 @@
-import pytest
 import pandas as pd
 from lgbfscotland.utils_data_processing import (
     process_lgbf_data,
